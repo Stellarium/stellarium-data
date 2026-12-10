@@ -1,0 +1,45 @@
+#
+# Fixes for the data
+#
+# Format:
+# + One record per line
+# + Fields in a record are delimited with the tab character
+# + Line beginning with a # character are comments
+# + Field are as follows:
+#   - Feature ID (According to Gazetteer of Planetary Nomenclature)
+#   - Wrong data
+#   - Corrected text
+#
+# Source: NASA - https://www.nasa.gov/news-release/nasa-administrator-remembers-apollo-astronaut-williams-anders/
+259	1933-Live	1933–2024
+# Source: NASA - https://www.nasa.gov/news-release/nasa-administrator-honors-life-of-apollo-astronaut-frank-borman/
+827	1928-Live	1928–2023
+# Source: Agatha Christie archive - https://www.agathachristie.com/en/about-christie
+1201	1891-1976	1890–1976
+# Source: NASA - https://www.nasa.gov/news-release/nasa-johnson-space-center-director-statement-on-the-passing-of-michael-collins/
+1271	1930-Live	1930–2021
+# Source: Fram Museum - https://frammuseum.no/en/polar-history/vessels/the-polar-ship-fram/
+2009	Nansen, 1892-96, and by Sverdrup and Amundsen in Antarctica, 1909	Nansen 1893–96; Sverdrup 1898–1902; Amundsen 1910–12
+# Source: NASA - https://www.nasa.gov/news-release/acting-nasa-administrator-reflects-on-legacy-of-astronaut-jim-lovell/
+3489	1928-Live	1928–2025
+# Source: University of the Balearic Islands - https://anymut.uib.cat/Biografia/
+4083	unkn-1673	1614–1687
+# Source: National Museum, Prague - https://publikace.nm.cz/file/d9ba2a63ed7b09d9335c0e2daffb7ccd/19445/ISSN_0231-844X_2_16_p73-88.pdf#page=4
+4381	1820-1882	1820–1862
+# Source: Gagarin Training Center - https://www.gctc.ru/print.php?id=5350
+5476	1927-Live	1927–2021
+# Source: Smithsonian - https://www.si.edu/object/archives/sova-nasm-1987-0109
+4902	1884-1912	1875–1912
+# Source: National Park Service - https://home.nps.gov/people/sacagawea.htm
+5264	1786-1812	c. 1788-1812
+# Source: Library of Congress - https://www.loc.gov/item/mm76038919/
+5307	1883-1966	1879–1966
+# Source: Natural History Museum - https://www.nhm.ac.uk/CalmView/Record.aspx?id=PX2526&src=CalmView.Persons
+5718	1880-1959	1880–1958
+# Source: National Park Service - https://www.nps.gov/articles/000/determining-harriet-tubman-s-birth-year.htm
+6122	1820-1913	c. 1822–1913
+# Source: Madame Tussauds - https://www.madametussauds.com/amsterdam/en/plan-your-visit/information/history/
+6153	1760-1850	1761–1850
+# Source: Library of Congress - https://findingaids.loc.gov/agents/people/28671
+15859	1861-1941	1870–1953
+16326	\)\)	)

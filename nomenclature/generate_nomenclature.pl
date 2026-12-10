@@ -58,11 +58,68 @@ for(my $j=0;$j<scalar(@header);$j++) {
 }
 print FAB "\n";
 
+# Reading fixes for the truncated origin statements
+my @fixdesc;
+open(FIXDESC, "<./nomenclature-desc.fix");
+@fixdesc = <FIXDESC>;
+close FIXDESC;
+my %origins = ();
+for (my $k=0;$k<scalar(@fixdesc);$k++) {
+    my $data = $fixdesc[$k];
+    
+    if (substr($data, 0, 1) eq '#') { next; } # skip comments
+    
+    my @column = split("\t", $data);
+    my $statement = $column[1];
+    $statement =~ s/\r\n//gi;
+    $origins{$column[0]} = $statement;
+}
+
+# Reading fixes for typos
+my @fixtypo;
+open(FIXTYPO, "<./nomenclature-typo.fix");
+@fixtypo = <FIXTYPO>;
+close FIXTYPO;
+my %typofixes = ();
+for (my $z=0;$z<scalar(@fixtypo);$z++) {
+    my $tfix = $fixtypo[$z];
+    
+    if (substr($tfix, 0, 1) eq '#') { next; } # skip comments
+    
+    my @fix = split("\t", $tfix);
+    my $text = $fix[1];
+    $text =~ s/\r\n//gi;
+    $typofixes{$fix[0]} = $text;
+}
+
+# Reading fixes for data
+my @fixdata;
+open(FIXDATA, "<./nomenclature-data.fix");
+@fixdata = <FIXDATA>;
+close FIXDATA;
+my %datafixes = ();
+for (my $x=0;$x<scalar(@fixdata);$x++) {
+    my $dfix = $fixdata[$x];
+    
+    if (substr($dfix, 0, 1) eq '#') { next; } # skip comments
+    
+    my @df = split("\t", $dfix);
+    my $wt = $df[1];
+    my $ct = $df[2];
+    chomp $ct;
+    my $tpair = $wt."::".$ct;
+    $datafixes{$df[0]} = $tpair;
+}
+
+
 open(NOTE, ">./nomenclature.warning");
 print NOTE "#\n# WARNING: the truncated origin statements\n#\n";
 
 open(TYPO, ">./nomenclature.typo");
 print TYPO "#\n# WARNING: probables typos and mistakes\n#\n";
+
+open(UPTD, ">./nomenclature.updates");
+print UPTD "#\n# WARNING: updated data\n#\n";
 
 my @dbfiless = sort @dbfiles;
 for(my $i=0; $i<scalar(@dbfiless); $i++)
@@ -80,7 +137,7 @@ for(my $i=0; $i<scalar(@dbfiless); $i++)
     my $sth = $dbh->prepare("SELECT name, clean_name, diameter, center_lon, center_lat, code, link, type, origin FROM $dbname ORDER BY code ASC") or die $dbh->errstr;
     $sth->execute() or die $sth->errstr;
     
-    while(my $arr = $sth->fetchrow_arrayref ) 
+    while(my $arr = $sth->fetchrow_arrayref)
     {
 	my $cbname = sprintf("%-12s", $pName);
 	my $id = $arr->[6];
@@ -93,14 +150,74 @@ for(my $i=0; $i<scalar(@dbfiless); $i++)
 	my $featureName = $arr->[0];
 	my $origin = $arr->[8];
 	$origin =~ s/\r\n/ /gi;
-	my $message = $cbname."[".$pfid."] ".$origin."\n";
-	if (length($origin)>=250) {
+	
+	# remove leading spaces
+	$featureName =~ s/^\s//gi;
+
+	my $message = $cbname."[".$pfid."] ";
+	my $msg = "";
+	my $save = "";
+
+	# fixed truncated origin statements
+	if(exists($origins{$id}))
+	{
+		$save = $origin;
+		$origin = $origins{$id};
+		chomp $origin;
+		$msg = $save." -> ".$origin;
+	}
+	
+	# fixes typos
+	my $hasTypo = 0;
+	while((my $key, my $value) = each %typofixes)
+	{
+		chomp $value;
+		$save = $origin;
+		if ($origin =~ s/$key/$value/)
+		{
+			$hasTypo = 1;
+			$msg = $save." -> ".$origin;
+		}
+	};
+	
+	#fixes data
+	my $hasFix = 0;
+	if(exists($datafixes{$id}))
+	{
+		my @wc = split("::",$datafixes{$id});
+		$save = $origin;
+		if ($origin =~ s/$wc[0]/$wc[1]/)
+		{
+			$hasFix = 1;
+			$msg = $save." -> ".$origin;
+		}
+	}
+
+	$message .= $msg."\n";
+
+	# reports
+	if (length($origin)>=250)
+	{
 	    print NOTE $message;
 	}
-	if ($origin =~ /\w\s\/\w/ || $origin =~ /\s{2,}/ || $origin =~ /\s\,/ || $origin =~ /\s\./ || $origin =~ /\s\;/ || $origin =~ /fertilty/ || $origin =~ /Odinn/ 
-	    || $origin =~ /chieftan/ || $origin =~ /lightening/ || $origin =~ /Scandanavian/ || $origin =~ /Launcelot/ || $origin =~ /Amour/ || $origin =~ /Price\sIgor/ 
-	    || $origin =~ /western\sSiberia/ || $origin =~ /Jpanese/ || $origin =~ /Francios/ || $origin =~ /Valkryie/) {
+	if ($hasTypo==1)
+	{
 	    print TYPO $message;
+	}
+	if ($origin =~ /\w\s\/\w/ || $origin =~ /\s{2,}/ || $origin =~ /\s\,/ || $origin =~ /\s\./ || $origin =~ /\s\;/)
+	{
+	    $save = $origin;
+	    $origin =~ s/\w\s/\w/g;
+	    $origin =~ s/\s{2,}/ /g;
+	    $origin =~ s/\s\,/\,/g;
+	    $origin =~ s/\s\./\./g;
+	    $origin =~ s/\s\;/\;/g;
+	    chomp $message;
+	    print TYPO $message.$save." -> ".$origin."\n";
+	}
+	if ($hasFix==1)
+	{
+	    print UPTD $message;
 	}
 	# if ($featureName !~ m/\'/ && $featureName !~ m/\./) { $featureName = $arr->[1]; }
 	print FAB "# TRANSLATORS: (".$pName."); ".$origin."\n";
@@ -112,6 +229,7 @@ for(my $i=0; $i<scalar(@dbfiless); $i++)
 
 close NOTE;
 close TYPO;
+close UPTD;
 
 for(my $k=0;$k<scalar(@extra);$k++) {
     print FAB $extra[$k];
