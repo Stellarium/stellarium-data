@@ -204,15 +204,15 @@ for(my $i=0; $i<scalar(@dbfiless); $i++)
 	{
 	    print TYPO $message;
 	}
-	if ($origin =~ /\w\s\/\w/ || $origin =~ /\s{2,}/ || $origin =~ /\s\,/ || $origin =~ /\s\./ || $origin =~ /\s\;/)
+	if ($origin =~ /\s{2,}/ || $origin =~ /\s\,/ || $origin =~ /\s\./ || $origin =~ /\s\;/)
 	{
 	    $save = $origin;
-	    $origin =~ s/\w\s/\w/g;
 	    $origin =~ s/\s{2,}/ /g;
 	    $origin =~ s/\s\,/\,/g;
 	    $origin =~ s/\s\./\./g;
 	    $origin =~ s/\s\;/\;/g;
-	    chomp $message;
+	    
+	    $message =~ s/\n//;
 	    print TYPO $message.$save." -> ".$origin."\n";
 	}
 	if ($hasFix==1)
