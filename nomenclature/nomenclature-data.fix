@@ -10,16 +10,20 @@
 #   - Wrong data
 #   - Corrected text
 #
+# Source: Spenser Archive - https://www.spenserarchive.org/spenserArchivePrototype/html/fq1590_title_page.html
+80	Fairy Queene	The Faerie Queene
 # Source: NASA - https://www.nasa.gov/news-release/nasa-administrator-remembers-apollo-astronaut-williams-anders/
 259	1933-Live	1933–2024
 # Source: NASA - https://www.nasa.gov/news-release/nasa-administrator-honors-life-of-apollo-astronaut-frank-borman/
 827	1928-Live	1928–2023
+# Source: National Library of New Zealand catalog - https://natlib.govt.nz/records/20908119
+715	Bluebird	Blue Bird
 # Source: Agatha Christie archive - https://www.agathachristie.com/en/about-christie
 1201	1891-1976	1890–1976
 # Source: NASA - https://www.nasa.gov/news-release/nasa-johnson-space-center-director-statement-on-the-passing-of-michael-collins/
 1271	1930-Live	1930–2021
 # Source: Fram Museum - https://frammuseum.no/en/polar-history/vessels/the-polar-ship-fram/
-2009	Nansen, 1892-96, and by Sverdrup and Amundsen in Antarctica, 1909	Nansen 1893–96; Sverdrup 1898–1902; Amundsen 1910–12
+2009	Nansen, 1892-96, and by Sverdrup and Amundsen in Antarctica, 1909	Nansen (1893–96), and by Sverdrup (1898–1902) and Amundsen (1910–12) in Antractica
 # Source: NASA - https://www.nasa.gov/news-release/acting-nasa-administrator-reflects-on-legacy-of-astronaut-jim-lovell/
 3489	1928-Live	1928–2025
 # Source: University of the Balearic Islands - https://anymut.uib.cat/Biografia/
@@ -42,4 +46,6 @@
 6153	1760-1850	1761–1850
 # Source: Library of Congress - https://findingaids.loc.gov/agents/people/28671
 15859	1861-1941	1870–1953
+# Source: https://github.com/Stellarium/stellarium/issues/5238
+15906	Adventure in Wonderland	Adventures in Wonderland
 16326	\)\)	)
